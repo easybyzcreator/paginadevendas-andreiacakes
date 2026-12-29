@@ -9,9 +9,25 @@
   --color-egn-card: #FFFFFF;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 /* Enhancing image rendering sharpness */
 .crisp-img {
   image-rendering: -webkit-optimize-contrast;
   image-rendering: crisp-edges;
+}
+
+.logo-tint-brand {
+  background-color: #FFFFFF;
+  -webkit-mask-image: url("https://raw.githubusercontent.com/easybyzcreator/imagens/ccc5d4b08bba5f797bd523b59cb4f162bf6655ef/logo%20easy%20byz%20-%20fundo%20transparente.png");
+  mask-image: url("https://raw.githubusercontent.com/easybyzcreator/imagens/ccc5d4b08bba5f797bd523b59cb4f162bf6655ef/logo%20easy%20byz%20-%20fundo%20transparente.png");
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
 }
 

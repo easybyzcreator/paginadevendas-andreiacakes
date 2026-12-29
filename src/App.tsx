@@ -27,7 +27,8 @@ import {
   CalendarCheck,
   Quote,
   Star,
-  ArrowDown
+  ArrowDown,
+  ArrowUp
 } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -219,11 +220,11 @@ export default function App() {
       console.warn('Usando contagem local/em memória:', err);
     }
 
-    // Direcionamento direto para o plano padrão (16 em diante: Setup 4x $113.00 + Mensalidade $76.00)
+    // Direcionamento direto para o plano padrão (1º ano: $113.00/mês | 2º ano em diante: $76.00/mês)
     const proximoNumero = currentCount + 1;
     const targetUrl = PAYPAL_REGULAR_URL;
-    const promocional = 'Setup Regular (4x $113.00)';
-    const planoAplicado = 'Setup Regular (4x $113.00)';
+    const promocional = '1º Ano ($113.00/mês) | 2º Ano+ ($76.00/mês)';
+    const planoAplicado = 'Plano Regular ($113.00 1º ano / $76.00 recorrente)';
 
     const payload = {
       numeroInscricao: proximoNumero,
@@ -327,7 +328,7 @@ export default function App() {
                   className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border-2 sm:border-4 border-white bg-[#F7F2EC] aspect-[3/4] w-full group"
                 >
                   <img
-                    src="https://i.ibb.co/G37Gpx8Z/patitour-2026-09-16-T142053-904.png"
+                    src="https://raw.githubusercontent.com/easybyzcreator/imagens/ccc5d4b08bba5f797bd523b59cb4f162bf6655ef/andreia%20cakes.png"
                     alt="Andreia Cakes - Brazilian Deserts"
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     loading="eager"
@@ -390,7 +391,7 @@ export default function App() {
                       {/* Tela com a imagem do App */}
                       <div className="rounded-[1.3rem] sm:rounded-[1.6rem] overflow-hidden bg-white shadow-inner aspect-[9/17] relative">
                         <img
-                          src="https://i.ibb.co/5hx3f1ch/Whats-App-Image-2026-10-05-at-10-25-35-AM.jpg"
+                          src="https://raw.githubusercontent.com/easybyzcreator/imagens/ccc5d4b08bba5f797bd523b59cb4f162bf6655ef/celular%20andreia%20cakes.jpeg"
                           alt="Demonstração do App Andreia Cakes no celular"
                           className="w-full h-full object-cover object-top block"
                           loading="eager"
@@ -553,6 +554,176 @@ export default function App() {
                   Deixe a tecnologia cuidar da rotina enquanto você foca na produção das melhores sobremesas e expansão do negócio.
                 </p>
               </div>
+            </div>
+          </div>
+
+          {/* Formulário de Cadastro e Direcionamento Direto (abaixo de Vantagens e Benefícios) */}
+          <div id="inscricao" className="max-w-3xl mx-auto mb-12 sm:mb-14 scroll-mt-6">
+            <div className="bg-white rounded-3xl shadow-xl border-2 border-[#BD5944]/30 overflow-hidden">
+              
+              {/* Header do Card de Cadastro */}
+              <div className="p-6 sm:p-8 border-b border-[#F7F2EC] bg-[#342825] text-white">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-[#BD5944] text-white shadow-xs">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>Inscrição Oficial</span>
+                  </div>
+                </div>
+                <h2 className="text-xl sm:text-3xl font-black text-white tracking-tight leading-snug">
+                  Garanta o seu App Andreia Cakes agora!
+                </h2>
+                <p className="text-[#F7F2EC]/90 text-sm sm:text-base mt-2 leading-relaxed">
+                  Preencha os dados abaixo para iniciar a configuração do seu aplicativo personalizado e levar sua confeitaria para o próximo nível.
+                </p>
+              </div>
+
+              {/* Formulário */}
+              <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-5">
+                
+                {/* Nome Completo */}
+                <div>
+                  <label className="block text-sm font-bold text-[#342825] mb-1.5">
+                    Nome Completo *
+                  </label>
+                  <div className="relative">
+                    <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-[#BD5944]" />
+                    <input
+                      required
+                      type="text"
+                      name="nome"
+                      value={formData.nome}
+                      onChange={handleChange}
+                      placeholder="Seu nome completo"
+                      className="w-full pl-11 pr-4 py-3.5 bg-[#F7F2EC] border border-[#342825]/20 rounded-xl text-[#342825] placeholder-[#342825]/50 focus:outline-none focus:ring-2 focus:ring-[#BD5944] focus:bg-white focus:border-[#BD5944] transition-all text-sm font-medium"
+                    />
+                  </div>
+                </div>
+
+                {/* WhatsApp e E-mail */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label className="block text-sm font-bold text-[#342825] mb-1.5">
+                      Telefone / WhatsApp (EUA) *
+                    </label>
+                    <div className="relative">
+                      <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-[#BD5944]" />
+                      <input
+                        required
+                        type="tel"
+                        name="whatsapp"
+                        value={formData.whatsapp}
+                        onChange={handleChange}
+                        placeholder="(555) 000-0000"
+                        className="w-full pl-11 pr-4 py-3.5 bg-[#F7F2EC] border border-[#342825]/20 rounded-xl text-[#342825] placeholder-[#342825]/50 focus:outline-none focus:ring-2 focus:ring-[#BD5944] focus:bg-white focus:border-[#BD5944] transition-all text-sm font-medium"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-bold text-[#342825] mb-1.5">
+                      E-mail *
+                    </label>
+                    <div className="relative">
+                      <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-[#BD5944]" />
+                      <input
+                        required
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="seuemail@exemplo.com"
+                        className="w-full pl-11 pr-4 py-3.5 bg-[#F7F2EC] border border-[#342825]/20 rounded-xl text-[#342825] placeholder-[#342825]/50 focus:outline-none focus:ring-2 focus:ring-[#BD5944] focus:bg-white focus:border-[#BD5944] transition-all text-sm font-medium"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Instagram */}
+                <div>
+                  <label className="block text-sm font-bold text-[#342825] mb-1.5">
+                    Instagram da sua confeitaria / pessoal *
+                  </label>
+                  <div className="relative">
+                    <Instagram className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-[#BD5944]" />
+                    <input
+                      required
+                      type="text"
+                      name="instagram"
+                      value={formData.instagram}
+                      onChange={handleChange}
+                      placeholder="@seuperfil"
+                      className="w-full pl-11 pr-4 py-3.5 bg-[#F7F2EC] border border-[#342825]/20 rounded-xl text-[#342825] placeholder-[#342825]/50 focus:outline-none focus:ring-2 focus:ring-[#BD5944] focus:bg-white focus:border-[#BD5944] transition-all text-sm font-medium"
+                    />
+                  </div>
+                </div>
+
+                {/* Cidade e Estado dos EUA */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="sm:col-span-2">
+                    <label className="block text-sm font-bold text-[#342825] mb-1.5">
+                      Cidade (EUA) *
+                    </label>
+                    <div className="relative">
+                      <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-[#BD5944]" />
+                      <input
+                        required
+                        type="text"
+                        name="cidade"
+                        value={formData.cidade}
+                        onChange={handleChange}
+                        placeholder="Ex: Orlando, Miami, Boston, Newark..."
+                        className="w-full pl-11 pr-4 py-3.5 bg-[#F7F2EC] border border-[#342825]/20 rounded-xl text-[#342825] placeholder-[#342825]/50 focus:outline-none focus:ring-2 focus:ring-[#BD5944] focus:bg-white focus:border-[#BD5944] transition-all text-sm font-medium"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-bold text-[#342825] mb-1.5">
+                      Estado (EUA) *
+                    </label>
+                    <select
+                      required
+                      name="estado"
+                      value={formData.estado}
+                      onChange={handleChange}
+                      className="w-full px-3 py-3.5 bg-[#F7F2EC] border border-[#342825]/20 rounded-xl text-[#342825] focus:outline-none focus:ring-2 focus:ring-[#BD5944] focus:bg-white focus:border-[#BD5944] transition-all text-sm font-bold cursor-pointer"
+                    >
+                      {ESTADOS_EUA.map((item) => (
+                        <option key={item.sigla} value={item.sigla} className="bg-white text-[#342825]">
+                          {item.nome}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {/* Botão de Envio */}
+                <div className="pt-4">
+                  <button
+                    id="btn-submit-lead"
+                    disabled={isSubmitting}
+                    type="submit"
+                    className={cn(
+                      "w-full py-4 px-6 bg-[#BD5944] hover:bg-[#a64835] text-white font-black text-lg sm:text-xl rounded-xl transition-all shadow-xl hover:shadow-2xl flex items-center justify-center gap-3 tracking-tight cursor-pointer",
+                      isSubmitting && "opacity-80 cursor-not-allowed"
+                    )}
+                  >
+                    {isSubmitting ? (
+                      <div className="flex items-center justify-center gap-2.5">
+                        <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                        <span>Processando inscrição...</span>
+                      </div>
+                    ) : (
+                      <span>Garantir meu App Andreia Cakes agora</span>
+                    )}
+                  </button>
+
+                  <div className="flex items-center justify-center gap-2 text-center text-[#342825]/70 text-xs mt-3.5">
+                    <span>🔒 Seus dados estão seguros e criptografados.</span>
+                  </div>
+                </div>
+
+              </form>
             </div>
           </div>
 
@@ -751,6 +922,17 @@ export default function App() {
             </div>
           </div>
 
+          {/* Botão de Ação entre Funcionalidades Exclusivas e Depoimentos */}
+          <div className="text-center mb-12 sm:mb-14">
+            <a
+              href="#inscricao"
+              className="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-[#BD5944] hover:bg-[#a64835] text-white font-black text-base sm:text-lg rounded-2xl shadow-xl hover:shadow-2xl transition-all tracking-tight cursor-pointer"
+            >
+              <span>Quero adquirir o meu app</span>
+              <ArrowUp className="w-5 h-5" />
+            </a>
+          </div>
+
           {/* Seção Depoimentos */}
           <div className="text-left mb-10">
             <div className="text-center mb-6">
@@ -872,18 +1054,43 @@ export default function App() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {/* Mensalidade Padrão */}
+              {/* 1º Ano */}
               <div className="p-6 sm:p-7 bg-white rounded-3xl border-2 border-[#BD5944] shadow-md flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute top-0 right-0 bg-[#BD5944] text-white text-[10px] sm:text-xs font-black uppercase px-3 py-1 rounded-bl-xl tracking-wider">
-                  Recorrente
+                  1º Ano
                 </div>
                 <div>
                   <div className="inline-flex items-center gap-2 text-xs font-bold px-3 py-1 rounded-full bg-[#BD5944]/15 text-[#BD5944] mb-3">
                     <CalendarCheck className="w-3.5 h-3.5" />
-                    <span>Manutenção & Suporte</span>
+                    <span>1º Ano • Configuração + Mensalidade</span>
                   </div>
                   <h3 className="text-base sm:text-lg font-bold text-[#342825]">
-                    Mensalidade
+                    Primeiros 12 Meses
+                  </h3>
+                  <div className="my-3">
+                    <span className="text-3xl sm:text-4xl font-black text-[#342825] tracking-tight">
+                      $ 113.00
+                    </span>
+                    <span className="text-base font-bold text-[#BD5944]">/mês</span>
+                  </div>
+                </div>
+                <p className="text-xs sm:text-sm text-[#342825]/85 bg-[#F7F2EC] p-3.5 rounded-xl border border-[#BD5944]/20 leading-relaxed mt-2">
+                  Valor mensal durante o 1º ano (taxa de configuração do app somada à mensalidade dividida em 12 parcelas). 1ª cobrança na assinatura do contrato e as demais no mesmo dia nos meses subsequentes.
+                </p>
+              </div>
+
+              {/* Mensalidade Recorrente */}
+              <div className="p-6 sm:p-7 bg-white rounded-3xl border-2 border-[#342825]/25 shadow-md flex flex-col justify-between relative overflow-hidden">
+                <div className="absolute top-0 right-0 bg-[#342825] text-white text-[10px] sm:text-xs font-black uppercase px-3 py-1 rounded-bl-xl tracking-wider">
+                  Recorrente
+                </div>
+                <div>
+                  <div className="inline-flex items-center gap-2 text-xs font-bold px-3 py-1 rounded-full bg-[#BD5944]/15 text-[#BD5944] mb-3">
+                    <CreditCard className="w-3.5 h-3.5" />
+                    <span>A Partir da 13ª Parcela</span>
+                  </div>
+                  <h3 className="text-base sm:text-lg font-bold text-[#342825]">
+                    Mensalidade Recorrente
                   </h3>
                   <div className="my-3">
                     <span className="text-3xl sm:text-4xl font-black text-[#342825] tracking-tight">
@@ -893,215 +1100,24 @@ export default function App() {
                   </div>
                 </div>
                 <p className="text-xs sm:text-sm text-[#342825]/85 bg-[#F7F2EC] p-3.5 rounded-xl border border-[#BD5944]/20 leading-relaxed mt-2">
-                  1ª mensalidade cobrada 10 dias após a assinatura do contrato; demais cobranças no mesmo dia nos meses subsequentes
-                </p>
-              </div>
-
-              {/* Taxa de Configuração Padrão */}
-              <div className="p-6 sm:p-7 bg-white rounded-3xl border-2 border-[#342825]/25 shadow-md flex flex-col justify-between">
-                <div>
-                  <div className="inline-flex items-center gap-2 text-xs font-bold px-3 py-1 rounded-full bg-[#BD5944]/15 text-[#BD5944] mb-3">
-                    <CreditCard className="w-3.5 h-3.5" />
-                    <span>Setup Inicial</span>
-                  </div>
-                  <h3 className="text-base sm:text-lg font-bold text-[#342825]">
-                    Taxa de Configuração
-                  </h3>
-                  <div className="my-3">
-                    <span className="text-3xl sm:text-4xl font-black text-[#342825] tracking-tight">
-                      4x de $ 113.00
-                    </span>
-                  </div>
-                </div>
-                <p className="text-xs sm:text-sm text-[#342825]/85 bg-[#F7F2EC] p-3.5 rounded-xl border border-[#BD5944]/20 leading-relaxed mt-2">
-                  1ª parcela à vista na assinatura do contrato e as outras 3 parcelas mensais na mesma data nos meses seguintes
+                  A partir da 13ª parcela (2º ano em diante), a configuração já está 100% quitada: você paga apenas o valor da mensalidade fixa para manutenção, servidores e suporte contínuo.
                 </p>
               </div>
             </div>
 
             {/* Botão de Ação para Adquirir */}
-            <div className="mt-8 text-center">
+            <div className="mt-8 text-center pb-6">
               <a
                 href="#inscricao"
                 className="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-[#BD5944] hover:bg-[#a64835] text-white font-black text-base sm:text-lg rounded-2xl shadow-xl hover:shadow-2xl transition-all tracking-tight cursor-pointer"
               >
                 <span>Quero Adquirir Meu App</span>
-                <ArrowDown className="w-5 h-5" />
+                <ArrowUp className="w-5 h-5" />
               </a>
             </div>
           </div>
 
       </section>
-
-      {/* Conteúdo Principal: Formulário de Cadastro e Direcionamento Direto */}
-      <main id="inscricao" className="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
-        <div className="bg-white rounded-3xl shadow-xl border-2 border-[#BD5944]/30 overflow-hidden">
-          
-          {/* Header do Card de Cadastro */}
-          <div className="p-6 sm:p-8 border-b border-[#F7F2EC] bg-[#342825] text-white">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-[#BD5944] text-white shadow-xs">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Inscrição Oficial</span>
-              </div>
-            </div>
-            <h2 className="text-xl sm:text-3xl font-black text-white tracking-tight leading-snug">
-              Garanta o seu App Andreia Cakes agora!
-            </h2>
-            <p className="text-[#F7F2EC]/90 text-sm sm:text-base mt-2 leading-relaxed">
-              Preencha os dados abaixo para iniciar a configuração do seu aplicativo personalizado e levar sua confeitaria para o próximo nível.
-            </p>
-          </div>
-
-          {/* Formulário */}
-            <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-5">
-              
-              {/* Nome Completo */}
-              <div>
-                <label className="block text-sm font-bold text-[#342825] mb-1.5">
-                  Nome Completo *
-                </label>
-                <div className="relative">
-                  <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-[#BD5944]" />
-                  <input
-                    required
-                    type="text"
-                    name="nome"
-                    value={formData.nome}
-                    onChange={handleChange}
-                    placeholder="Seu nome completo"
-                    className="w-full pl-11 pr-4 py-3.5 bg-[#F7F2EC] border border-[#342825]/20 rounded-xl text-[#342825] placeholder-[#342825]/50 focus:outline-none focus:ring-2 focus:ring-[#BD5944] focus:bg-white focus:border-[#BD5944] transition-all text-sm font-medium"
-                  />
-                </div>
-              </div>
-
-              {/* WhatsApp e E-mail */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label className="block text-sm font-bold text-[#342825] mb-1.5">
-                    Telefone / WhatsApp (EUA) *
-                  </label>
-                  <div className="relative">
-                    <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-[#BD5944]" />
-                    <input
-                      required
-                      type="tel"
-                      name="whatsapp"
-                      value={formData.whatsapp}
-                      onChange={handleChange}
-                      placeholder="(555) 000-0000"
-                      className="w-full pl-11 pr-4 py-3.5 bg-[#F7F2EC] border border-[#342825]/20 rounded-xl text-[#342825] placeholder-[#342825]/50 focus:outline-none focus:ring-2 focus:ring-[#BD5944] focus:bg-white focus:border-[#BD5944] transition-all text-sm font-medium"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-bold text-[#342825] mb-1.5">
-                    E-mail *
-                  </label>
-                  <div className="relative">
-                    <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-[#BD5944]" />
-                    <input
-                      required
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="seuemail@exemplo.com"
-                      className="w-full pl-11 pr-4 py-3.5 bg-[#F7F2EC] border border-[#342825]/20 rounded-xl text-[#342825] placeholder-[#342825]/50 focus:outline-none focus:ring-2 focus:ring-[#BD5944] focus:bg-white focus:border-[#BD5944] transition-all text-sm font-medium"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Instagram */}
-              <div>
-                <label className="block text-sm font-bold text-[#342825] mb-1.5">
-                  Instagram da sua confeitaria / pessoal *
-                </label>
-                <div className="relative">
-                  <Instagram className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-[#BD5944]" />
-                  <input
-                    required
-                    type="text"
-                    name="instagram"
-                    value={formData.instagram}
-                    onChange={handleChange}
-                    placeholder="@seuperfil"
-                    className="w-full pl-11 pr-4 py-3.5 bg-[#F7F2EC] border border-[#342825]/20 rounded-xl text-[#342825] placeholder-[#342825]/50 focus:outline-none focus:ring-2 focus:ring-[#BD5944] focus:bg-white focus:border-[#BD5944] transition-all text-sm font-medium"
-                  />
-                </div>
-              </div>
-
-              {/* Cidade e Estado dos EUA */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="sm:col-span-2">
-                  <label className="block text-sm font-bold text-[#342825] mb-1.5">
-                    Cidade (EUA) *
-                  </label>
-                  <div className="relative">
-                    <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 text-[#BD5944]" />
-                    <input
-                      required
-                      type="text"
-                      name="cidade"
-                      value={formData.cidade}
-                      onChange={handleChange}
-                      placeholder="Ex: Orlando, Miami, Boston, Newark..."
-                      className="w-full pl-11 pr-4 py-3.5 bg-[#F7F2EC] border border-[#342825]/20 rounded-xl text-[#342825] placeholder-[#342825]/50 focus:outline-none focus:ring-2 focus:ring-[#BD5944] focus:bg-white focus:border-[#BD5944] transition-all text-sm font-medium"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-bold text-[#342825] mb-1.5">
-                    Estado (EUA) *
-                  </label>
-                  <select
-                    required
-                    name="estado"
-                    value={formData.estado}
-                    onChange={handleChange}
-                    className="w-full px-3 py-3.5 bg-[#F7F2EC] border border-[#342825]/20 rounded-xl text-[#342825] focus:outline-none focus:ring-2 focus:ring-[#BD5944] focus:bg-white focus:border-[#BD5944] transition-all text-sm font-bold cursor-pointer"
-                  >
-                    {ESTADOS_EUA.map((item) => (
-                      <option key={item.sigla} value={item.sigla} className="bg-white text-[#342825]">
-                        {item.nome}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              {/* Botão de Envio */}
-              <div className="pt-4">
-                <button
-                  id="btn-submit-lead"
-                  disabled={isSubmitting}
-                  type="submit"
-                  className={cn(
-                    "w-full py-4 px-6 bg-[#BD5944] hover:bg-[#a64835] text-white font-black text-lg sm:text-xl rounded-xl transition-all shadow-xl hover:shadow-2xl flex items-center justify-center gap-3 tracking-tight cursor-pointer",
-                    isSubmitting && "opacity-80 cursor-not-allowed"
-                  )}
-                >
-                  {isSubmitting ? (
-                    <div className="flex items-center justify-center gap-2.5">
-                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                      <span>Processando inscrição...</span>
-                    </div>
-                  ) : (
-                    <span>Garantir meu App Andreia Cakes agora</span>
-                  )}
-                </button>
-
-                <div className="flex items-center justify-center gap-2 text-center text-[#342825]/70 text-xs mt-3.5">
-                  <span>🔒 Seus dados estão seguros e criptografados.</span>
-                </div>
-              </div>
-
-            </form>
-          </div>
-      </main>
 
       {/* Footer com Identidade Andreia Cakes & EASY BYZ */}
       <footer className="border-t border-[#BD5944]/30 bg-[#342825] py-12 px-4 text-[#F7F2EC] text-center text-sm">
@@ -1119,12 +1135,18 @@ export default function App() {
               className="inline-block hover:opacity-90 transition-opacity"
               title="EASY BYZ"
             >
-              <img 
-                src="https://i.ibb.co/Z6NS1m4D/ebcb.png" 
-                alt="EASY BYZ" 
-                className="h-36 sm:h-44 w-auto object-contain mx-auto"
-                referrerPolicy="no-referrer"
-              />
+              <div className="relative inline-block mx-auto">
+                <img
+                  src="https://raw.githubusercontent.com/easybyzcreator/imagens/ccc5d4b08bba5f797bd523b59cb4f162bf6655ef/logo%20easy%20byz%20-%20fundo%20transparente.png"
+                  alt="EASY BYZ"
+                  className="h-36 sm:h-44 w-auto object-contain opacity-0 pointer-events-none select-none"
+                  referrerPolicy="no-referrer"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 logo-tint-brand"
+                />
+              </div>
             </a>
           </div>
 
